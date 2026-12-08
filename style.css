@@ -488,6 +488,10 @@ h2 {
   pointer-events: auto;
 }
 
+img.mzi-video {
+  object-fit: contain;
+}
+
 .mzi-video-controls {
   position: absolute;
   bottom: -25px;
