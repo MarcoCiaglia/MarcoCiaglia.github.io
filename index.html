@@ -665,6 +665,9 @@ footer::before {
                disableremoteplayback preload="metadata"
                aria-label="MZI mesh experiment, video 1"></video>
 
+        <img class="mzi-video" src="assets/mzi-2.png" alt=""
+             data-duration="6000">
+
         <video class="mzi-video"
                src="assets/videos/mzi.mp4"
                muted playsinline disablepictureinpicture
@@ -693,6 +696,8 @@ footer::before {
                 aria-label="Play video 2"></button>
         <button class="mzi-video-dot" type="button"
                 aria-label="Play video 3"></button>
+        <button class="mzi-video-dot" type="button"
+                aria-label="Play video 4"></button>
       </div>
     </div>
 
@@ -1005,7 +1010,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const dots = [...gallery.querySelectorAll('.mzi-video-dot')];
   const toggle = gallery.querySelector('.mzi-play-toggle');
 
-  let index = 0, pausedByUser = false, inView = false;
+  let index = 0, pausedByUser = false, inView = false, imageTimer = null;
+
+  const isVideo = el => el.tagName === 'VIDEO';
+
+  function pauseCurrent() {
+    const el = videos[index];
+    if (isVideo(el)) el.pause();
+    else { clearTimeout(imageTimer); imageTimer = null; }
+  }
 
   function sync() {
     dots.forEach((dot, i) => {
@@ -1021,7 +1034,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   function playCurrent() {
     if (pausedByUser || !inView || document.hidden) return;
-    const promise = videos[index].play();
+    const el = videos[index];
+    if (!isVideo(el)) {
+      if (!imageTimer) {
+        imageTimer = setTimeout(() => {
+          imageTimer = null;
+          show(index + 1);
+        }, Number(el.dataset.duration) || 4000);
+      }
+      return;
+    }
+    const promise = el.play();
     if (promise && typeof promise.catch === 'function') {
       promise.catch(() => {
         pausedByUser = true;
@@ -1031,8 +1054,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
 
   function show(n) {
-    videos[index].pause();
-    videos[index].currentTime = 0;
+    pauseCurrent();
+    if (isVideo(videos[index])) videos[index].currentTime = 0;
     index = (n + videos.length) % videos.length;
 
     videos.forEach((v, i) => {
@@ -1055,13 +1078,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   toggle.addEventListener('click', () => {
     pausedByUser = !pausedByUser;
-    if (pausedByUser) videos[index].pause();
+    if (pausedByUser) pauseCurrent();
     else playCurrent();
     sync();
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) videos[index].pause();
+    if (document.hidden) pauseCurrent();
     else playCurrent();
   });
 
@@ -1069,7 +1092,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const observer = new IntersectionObserver(entries => {
       inView = entries[0].isIntersecting;
       if (inView) playCurrent();
-      else videos[index].pause();
+      else pauseCurrent();
     }, { threshold: .2 });
 
     observer.observe(gallery);
