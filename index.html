@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research portfolio in integrated photonics, optical computing and experimental quantum optics.">
+<title>Marco Ciaglia | Research Portfolio</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ==========================================================
+   PANNELLO DI CONTROLLO - MODIFICA SOLO QUESTA SEZIONE
+   ==========================================================
+   MOVIMENTI:  X positivo = destra, Y positivo = basso.
+   TIPOGRAFIA: auto = mantieni il valore originale di style.css.
+   --font: Georgia, serif;       cambia il carattere
+   --size: 20px;                 dimensione
+   --weight: 700;                grassetto (400 normale)
+   --line: 1.8;                  interlinea
+   --letters: 1px;               distanza fra lettere
+   --color: #406b8b;             colore
+   --align: center;              left / center / right
+   --width: 400px;               larghezza massima del testo
+   ========================================================== */
+
+/* A. SPOSTA STRUTTURE INTERE (immagini + titoli + descrizioni) */
+/* HEADER intero */
+.site-header { --block-x: 0px; --block-y: 0px; }
+
+/* HERO intero (testi + foto) */
+.hero-layout { --block-x: 0px; --block-y: 0px; }
+
+/* HERO solo foto */
+.hero-photo { --block-x: 0px; --block-y: 0px; }
+
+/* PROJECTS sezione completa */
+#work { --block-x: 0px; --block-y: -4px; }
+
+/* PROJECTS / MZI completo */
+#work > article.project:nth-of-type(1) { --block-x: 0px; --block-y: 0px; }
+
+/* PROJECTS / Entangled completo */
+#work > article.project:nth-of-type(2) { --block-x: 0px; --block-y: 0px; }
+
+/* PROJECTS / Thermal completo */
+#work > article.project:nth-of-type(3) { --block-x: 0px; --block-y: 0px; }
+
+/* TALKS sezione completa */
+#talks { --block-x: 0px; --block-y: -52px; }
+
+/* TALKS / Point completo */
+#talks > article.project:nth-of-type(1) { --block-x: 0px; --block-y: 0px; }
+
+/* TALKS / Graphene completo */
+#talks > article.project:nth-of-type(2) { --block-x: 0px; --block-y: 0px; }
+
+/* ABOUT sezione completa */
+#about { --block-x: 0px; --block-y: -20px; }
+
+/* FOOTER intero */
+footer { --block-x: 0px; --block-y: 0px; }
+
+/* B. SINGOLE SCRITTE: ogni riga ha controlli indipendenti */
+/* MENU / Portfolio */
+.site-header .wordmark {
+  --x: 0px; --y: 3px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MENU / Projects */
+.site-header nav a:nth-child(1) {
+  --x: 0px; --y: 7px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MENU / Talks */
+.site-header nav a:nth-child(2) {
+  --x: 0px; --y: 7px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MENU / About */
+.site-header nav a:nth-child(3) {
+  --x: 0px; --y: 7px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MENU / Contact */
+.site-header nav a:nth-child(4) {
+  --x: 0px; --y: 7px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* HERO / Hi, I'm */
+.greeting {
+  --x: 0px; --y: 4px;
+  --font: Georgia, "Times New Roman", serif; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* HERO / Marco Ciaglia */
+.hero-name {
+  --x: 0px; --y: 10px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* HERO / curious / creative / collaborative */
+.typewriter-line {
+  --x: 0px; --y: -5px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* HERO / descrizione */
+.intro-text {
+  --x: 0px; --y: -9px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* HERO / Explore research */
+.main-link {
+  --x: 0px; --y: -17px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* PROJECTS / titolo sezione */
+#work .section-title h2 {
+  --x: 0px; --y: 0px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MZI / titolo */
+#work article.project:nth-of-type(1) .project-content h3 {
+  --x: 0px; --y: -28px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MZI / descrizione */
+#work article.project:nth-of-type(1) .project-content > p {
+  --x: 0px; --y: -12px;
+  --font: auto; --size: 17px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ENTANGLED / titolo */
+#work article.project:nth-of-type(2) .project-content h3 {
+  --x: 0px; --y: 0px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ENTANGLED / descrizione */
+#work article.project:nth-of-type(2) .project-content > p {
+  --x: 0px; --y: 17px;
+  --font: auto; --size: 17px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* THERMAL / titolo */
+#work article.project:nth-of-type(3) .project-content h3 {
+  --x: 0px; --y: 0px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* THERMAL / descrizione */
+#work article.project:nth-of-type(3) .project-content > p {
+  --x: 0px; --y: 16px;
+  --font: auto; --size: 17px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* TALKS / titolo sezione */
+#talks .section-title h2 {
+  --x: 0px; --y: 4px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* POINT INTERACTION / titolo */
+#talks article.project:nth-of-type(1) .project-content h3 {
+  --x: 0px; --y: -23px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* POINT INTERACTION / descrizione */
+#talks article.project:nth-of-type(1) .project-content > p {
+  --x: 0px; --y: -18px;
+  --font: auto; --size: 17px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* GRAPHENE / titolo */
+#talks article.project:nth-of-type(2) .project-content h3 {
+  --x: 0px; --y: -49px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* GRAPHENE / descrizione */
+#talks article.project:nth-of-type(2) .project-content > p {
+  --x: 0px; --y: -43px;
+  --font: auto; --size: 17px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ABOUT / titolo */
+#about h2 {
+  --x: 0px; --y: 2px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ABOUT / paragrafo 1 */
+#about .about-copy > p:nth-of-type(1) {
+  --x: 0px; --y: -5px;
+  --font: auto; --size: 20px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ABOUT / paragrafo 2 */
+#about .about-copy > p:nth-of-type(2) {
+  --x: 0px; --y: -4px;
+  --font: auto; --size: 20px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ABOUT / competenze */
+#about .about-skills {
+  --x: 0px; --y: 0px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ABOUT / View CV */
+#about .about-copy a.email:nth-of-type(1) {
+  --x: 0px; --y: 55px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ABOUT / indirizzo email */
+#about .about-copy a.email:nth-of-type(2) {
+  --x: 0px; --y: 55px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* FOOTER / nome */
+footer > span {
+  --x: 0px; --y: 8px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* FOOTER / Back to top */
+footer > a {
+  --x: 0px; --y: 5px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MZI / etichetta 1 */
+#work article.project:nth-of-type(1) .chips span:nth-child(1) {
+  --x: 0px; --y: -6px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MZI / etichetta 2 */
+#work article.project:nth-of-type(1) .chips span:nth-child(2) {
+  --x: 0px; --y: -6px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MZI / etichetta 3 */
+#work article.project:nth-of-type(1) .chips span:nth-child(3) {
+  --x: 0px; --y: -6px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* MZI / link 1 */
+#work article.project:nth-of-type(1) .project-links > :nth-child(1) {
+  --x: 0px; --y: 20px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ENTANGLED / etichetta 1 */
+#work article.project:nth-of-type(2) .chips span:nth-child(1) {
+  --x: 0px; --y: 23px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ENTANGLED / etichetta 2 */
+#work article.project:nth-of-type(2) .chips span:nth-child(2) {
+  --x: 0px; --y: 23px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ENTANGLED / etichetta 3 */
+#work article.project:nth-of-type(2) .chips span:nth-child(3) {
+  --x: 0px; --y: 23px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ENTANGLED / link 1 */
+#work article.project:nth-of-type(2) .project-links > :nth-child(1) {
+  --x: 0px; --y: 32px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* ENTANGLED / link 2 */
+#work article.project:nth-of-type(2) .project-links > :nth-child(2) {
+  --x: 0px; --y: 32px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* THERMAL / etichetta 1 */
+#work article.project:nth-of-type(3) .chips span:nth-child(1) {
+  --x: 0px; --y: 23px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* THERMAL / etichetta 2 */
+#work article.project:nth-of-type(3) .chips span:nth-child(2) {
+  --x: 0px; --y: 23px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* THERMAL / etichetta 3 */
+#work article.project:nth-of-type(3) .chips span:nth-child(3) {
+  --x: 0px; --y: 23px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* THERMAL / link 1 */
+#work article.project:nth-of-type(3) .project-links > :nth-child(1) {
+  --x: 0px; --y: 30px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* THERMAL / link 2 */
+#work article.project:nth-of-type(3) .project-links > :nth-child(2) {
+  --x: 0px; --y: 30px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* POINT / etichetta 1 */
+#talks article.project:nth-of-type(1) .chips span:nth-child(1) {
+  --x: 0px; --y: -12px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* POINT / etichetta 2 */
+#talks article.project:nth-of-type(1) .chips span:nth-child(2) {
+  --x: 0px; --y: -12px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* POINT / etichetta 3 */
+#talks article.project:nth-of-type(1) .chips span:nth-child(3) {
+  --x: 0px; --y: -12px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* POINT / link 1 */
+#talks article.project:nth-of-type(1) .project-links > :nth-child(1) {
+  --x: 0px; --y: -6px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* POINT / link 2 */
+#talks article.project:nth-of-type(1) .project-links > :nth-child(2) {
+  --x: 0px; --y: -6px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* GRAPHENE / etichetta 1 */
+#talks article.project:nth-of-type(2) .chips span:nth-child(1) {
+  --x: 0px; --y: -37px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* GRAPHENE / etichetta 2 */
+#talks article.project:nth-of-type(2) .chips span:nth-child(2) {
+  --x: 0px; --y: -37px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* GRAPHENE / etichetta 3 */
+#talks article.project:nth-of-type(2) .chips span:nth-child(3) {
+  --x: 0px; --y: -37px;
+  --font: auto; --size: 14px; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+
+/* GRAPHENE / link 1 */
+#talks article.project:nth-of-type(2) .project-links > :nth-child(1) {
+  --x: 0px; --y: -29px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* GRAPHENE / link 2 */
+#talks article.project:nth-of-type(2) .project-links > :nth-child(2) {
+  --x: 0px; --y: -29px;
+  --font: auto; --size: auto; --weight: auto; --line: auto;
+  --letters: auto; --color: auto; --align: auto; --width: auto;
+}
+
+/* C. FOTO / DISTANZE / DIMENSIONI STRUTTURE */
+:root {
+  --hero-photo-width: 100%;
+  --hero-photo-x: 50px;
+  --hero-photo-y: 0px;
+  --hero-gap: 48px;
+  --project-gap: 52px;
+  --project-padding: 47px;
+  --work-padding-top: 28px;
+  --work-padding-bottom: 95px;
+  --talks-padding-top: 38px;
+  --about-padding-top: 14px;
+  --about-padding-bottom: 105px;
+}
+
+/* D. RIGHE DI DIVISIONE: Y positivo = basso */
+/* RIGA sotto l'header */
+.site-header { --rule-y: -2px; }
+
+/* RIGA sotto il titolo Projects */
+#work .section-title { --rule-y: -12px; }
+
+/* RIGA sotto MZI */
+#work > article.project:nth-of-type(1) { --rule-y: 16px; }
+
+/* RIGA sotto Entangled */
+#work > article.project:nth-of-type(2) { --rule-y: 18px; }
+
+/* RIGA sotto Thermal */
+#work > article.project:nth-of-type(3) { --rule-y: 17px; }
+
+/* RIGA sotto il titolo Talks */
+#talks .section-title { --rule-y: -7px; }
+
+/* RIGA sotto Point Interaction */
+#talks > article.project:nth-of-type(1) { --rule-y: -18px; }
+
+/* RIGA sotto Graphene */
+#talks > article.project:nth-of-type(2) { --rule-y: 6px; }
+
+/* RIGA sopra il footer */
+footer { --rule-y: -1px; }
+
+/* ==========================================================
+   MOTORE DI STILE - NON SERVE MODIFICARE DA QUI IN GIU
+   ========================================================== */
+:is(
+  .site-header .wordmark,
+  .site-header nav a:nth-child(1),
+  .site-header nav a:nth-child(2),
+  .site-header nav a:nth-child(3),
+  .site-header nav a:nth-child(4),
+  .greeting,
+  .hero-name,
+  .typewriter-line,
+  .intro-text,
+  .main-link,
+  #work .section-title h2,
+  #work article.project:nth-of-type(1) .project-content h3,
+  #work article.project:nth-of-type(1) .project-content > p,
+  #work article.project:nth-of-type(2) .project-content h3,
+  #work article.project:nth-of-type(2) .project-content > p,
+  #work article.project:nth-of-type(3) .project-content h3,
+  #work article.project:nth-of-type(3) .project-content > p,
+  #talks .section-title h2,
+  #talks article.project:nth-of-type(1) .project-content h3,
+  #talks article.project:nth-of-type(1) .project-content > p,
+  #talks article.project:nth-of-type(2) .project-content h3,
+  #talks article.project:nth-of-type(2) .project-content > p,
+  #about h2,
+  #about .about-copy > p:nth-of-type(1),
+  #about .about-copy > p:nth-of-type(2),
+  #about .about-skills,
+  #about .about-copy a.email:nth-of-type(1),
+  #about .about-copy a.email:nth-of-type(2),
+  footer > span,
+  footer > a,
+  #work article.project:nth-of-type(1) .chips span:nth-child(1),
+  #work article.project:nth-of-type(1) .chips span:nth-child(2),
+  #work article.project:nth-of-type(1) .chips span:nth-child(3),
+  #work article.project:nth-of-type(1) .project-links > :nth-child(1),
+  #work article.project:nth-of-type(2) .chips span:nth-child(1),
+  #work article.project:nth-of-type(2) .chips span:nth-child(2),
+  #work article.project:nth-of-type(2) .chips span:nth-child(3),
+  #work article.project:nth-of-type(2) .project-links > :nth-child(1),
+  #work article.project:nth-of-type(2) .project-links > :nth-child(2),
+  #work article.project:nth-of-type(3) .chips span:nth-child(1),
+  #work article.project:nth-of-type(3) .chips span:nth-child(2),
+  #work article.project:nth-of-type(3) .chips span:nth-child(3),
+  #work article.project:nth-of-type(3) .project-links > :nth-child(1),
+  #work article.project:nth-of-type(3) .project-links > :nth-child(2),
+  #talks article.project:nth-of-type(1) .chips span:nth-child(1),
+  #talks article.project:nth-of-type(1) .chips span:nth-child(2),
+  #talks article.project:nth-of-type(1) .chips span:nth-child(3),
+  #talks article.project:nth-of-type(1) .project-links > :nth-child(1),
+  #talks article.project:nth-of-type(1) .project-links > :nth-child(2),
+  #talks article.project:nth-of-type(2) .chips span:nth-child(1),
+  #talks article.project:nth-of-type(2) .chips span:nth-child(2),
+  #talks article.project:nth-of-type(2) .chips span:nth-child(3),
+  #talks article.project:nth-of-type(2) .chips span:nth-child(4),
+  #talks article.project:nth-of-type(2) .project-links > :nth-child(1),
+  #talks article.project:nth-of-type(2) .project-links > :nth-child(2)
+) {
+  translate: var(--x, 0px) var(--y, 0px);
+}
+:is(
+  .site-header,
+  .hero-layout,
+  .hero-photo,
+  #work,
+  #work > article.project:nth-of-type(1),
+  #work > article.project:nth-of-type(2),
+  #work > article.project:nth-of-type(3),
+  #talks,
+  #talks > article.project:nth-of-type(1),
+  #talks > article.project:nth-of-type(2),
+  #about,
+  footer
+) {
+  translate: var(--block-x, 0px) var(--block-y, 0px);
+}
+.intro { padding: 60px 0 50px; max-width: none; }
+.hero-layout {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center; gap: var(--hero-gap);
+}
+.hero-content { min-width: 0; }
+.hero-photo img {
+  display: block; width: var(--hero-photo-width); height: auto;
+  object-fit: contain; border-radius: 7px;
+  transform: translate(var(--hero-photo-x), var(--hero-photo-y));
+}
+.project { column-gap: var(--project-gap); padding-top: var(--project-padding); padding-bottom: var(--project-padding); }
+#work { padding-top: var(--work-padding-top); padding-bottom: var(--work-padding-bottom); }
+#talks { padding-top: var(--talks-padding-top); }
+#about { padding-top: var(--about-padding-top); padding-bottom: var(--about-padding-bottom); }
+@media (max-width: 768px) {
+  .hero-layout { grid-template-columns: 1fr; gap: 28px; }
+  .hero-photo { max-width: 320px; }
+  .hero-photo img { width: 100%; transform: none; }
+  .project { column-gap: 24px; }
+}
+/* Righe di divisione spostabili con --rule-y */
+:is(.site-header, #work .section-title, #talks .section-title,
+    #work > article.project, #talks > article.project) {
+  position: relative;
+  border-bottom-color: transparent;
+}
+:is(.site-header, #work .section-title, #talks .section-title,
+    #work > article.project, #talks > article.project)::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px;
+  bottom: calc(-1px - var(--rule-y, 0px));
+  background: var(--line); pointer-events: none;
+}
+footer { position: relative; border-top-color: transparent; }
+footer::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px;
+  top: calc(-1px + var(--rule-y, 0px));
+  background: var(--line); pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container" id="top">
+
+<header class="site-header">
+  <a class="wordmark" href="#top">Portfolio<span class="wordmark-dot">.</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#work">Projects</a>
+    <a href="#talks">Talks</a>
+    <a href="#about">About</a>
+    <a href="mailto:marco1.ciaglia@mail.polimi.it">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="intro">
+  <div class="hero-layout">
+    <div class="hero-content">
+      <h1>
+        <span class="greeting">Hi, I'm</span>
+        <span class="hero-name">Marco Ciaglia<span class="name-dot">.</span></span>
+      </h1>
+
+      <div class="typewriter-line" aria-label="Curious, creative, collaborative">
+        <span id="typewriter-word" aria-hidden="true">curious</span>
+        <span class="typewriter-cursor" aria-hidden="true"></span>
+      </div>
+
+      <p class="intro-text">
+        MSc student in Engineering Physics at Politecnico di Milano. 
+        I work on integrated photonic circuits for optical computing and 
+        precision phase measurements. My hands-on experience with entangled-photon sources 
+        sparked my interest in quantum photonics, nanophotonics and atom optics. 
+      </p> 
+
+      <div class="intro-links">
+        <a class="main-link" href="#work">
+          Explore research <svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;position:relative;top:-3px;margin-left:8px"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="assets/profile.JPG" alt="Marco Ciaglia">
+    </div>
+  </div>
+</section>
+
+<section id="work" class="work">
+  <div class="section-title">
+    <div><h2>Projects</h2></div>
+  </div>
+
+  <article class="project">
+    <div class="project-art mzi-video-gallery" aria-label="MZI mesh research videos">
+      <div class="mzi-video-stage">
+        <video class="mzi-video active"
+               src="assets/videos/meshprova.mp4"
+               muted playsinline disablepictureinpicture
+               disableremoteplayback preload="metadata"
+               aria-label="MZI mesh experiment, video 1"></video>
+
+        <video class="mzi-video"
+               src="assets/videos/mzi.mp4"
+               muted playsinline disablepictureinpicture
+               disableremoteplayback preload="metadata"
+               aria-label="MZI interferometer experiment, video 2"></video>
+
+        <video class="mzi-video"
+               src="assets/videos/meshprova-2.mp4"
+               muted playsinline disablepictureinpicture
+               disableremoteplayback preload="metadata"
+               aria-label="MZI mesh experiment, video 3"></video>
+
+        <button class="mzi-play-toggle" type="button"
+                aria-label="Pause videos" title="Pause / play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="mzi-pause-shape" d="M8 5v14M16 5v14"/>
+            <path class="mzi-play-shape" d="m8 5 11 7-11 7z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mzi-video-controls" aria-label="Choose research video">
+        <button class="mzi-video-dot active" type="button"
+                aria-label="Play video 1" aria-current="true"></button>
+        <button class="mzi-video-dot" type="button"
+                aria-label="Play video 2"></button>
+        <button class="mzi-video-dot" type="button"
+                aria-label="Play video 3"></button>
+      </div>
+    </div>
+
+    <div class="project-content">
+      <h3>MZI-Mesh Processor for MVM</h3>
+      <p>
+        A silicon-integrated MZI mesh implementing 3×3 complex-valued matrix-vector multiplication (MVM).
+        Each MZI is independently stabilized by FPGA-controlled closed-loop feedback and
+        monitored by in-line transparent photodiodes. 
+        Operated in feedback, the MZI also acts as a real-time phase detector robust to  hardware non-idealities,
+        temperature variations and crosstalk, reaching phase errors down to 10 mrad.
+      </p>
+      <div class="chips">
+        <span>Silicon photonics</span>
+        <span>FPGA control</span>
+        <span>Calibration</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="project-art project-slideshow entangled-gallery"
+         aria-label="Entangled photon source figures">
+      <div class="slide-track">
+        <img class="slide active" src="assets/entangled-figure-1.png"
+             alt="Figure 1: Photograph of the modular optical components"
+             loading="eager">
+        <img class="slide" src="assets/entangled-figure-7.png"
+             alt="Figure 7: Optical alignment of lenses and nonlinear crystals"
+             loading="lazy">
+        <img class="slide" src="assets/entangled-figure-10.png"
+             alt="Figure 10: Measured photon emission spectra at three crystal temperatures"
+             loading="lazy">
+        <img class="slide" src="assets/entangled-figure-15.png"
+             alt="Figure 15: Experimental setup for polarization-entanglement characterization"
+             loading="lazy">
+      </div>
+
+      <div class="slide-controls" aria-label="Figure navigation">
+        <button type="button" class="slide-dot active" aria-label="Show figure 1"></button>
+        <button type="button" class="slide-dot" aria-label="Show figure 7"></button>
+        <button type="button" class="slide-dot" aria-label="Show figure 10"></button>
+        <button type="button" class="slide-dot" aria-label="Show figure 15"></button>
+      </div>
+    </div>
+
+    <div class="project-content">
+      <h3>Entangled Photon Source</h3>
+      <p>
+        Designed and experimentally
+        characterized a compact source of polarization-entangled photon pairs. The source is based on
+        type-II spontaneous parametric down-conversion in a periodically poled KTP crystal, pumped at
+        405 nm to generate photon pairs at 810 nm.
+        Spectral and polarization-correlation measurements identified
+        a degeneracy temperature near 50 °C and
+        visibilities of 0.93 (H/V) and 0.76 (D/A).
+      </p>
+
+      <div class="chips">
+        <span>SPDC</span>
+        <span>ppKTP</span>
+        <span>Quantum optics</span>
+      </div>
+
+      <div class="project-links">
+        <a href="projects/entangled-photon-source.pdf" target="_blank" rel="noopener">
+          Read PDF
+          <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6.5c-2.2-1.5-4.7-1.8-8-1.4v12c3.2-.4 5.8-.1 8 1.4m0-12c2.2-1.5 4.7-1.8 8-1.4v12c-3.2-.4-5.8-.1-8 1.4m0-12v12"/>
+          </svg>
+        </a>
+        <a href="projects/entangled-photon-source.pptx" download>
+          Download PPTX
+          <svg class="link-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-4-4 4 4 4-4M4 19h16"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="project-art project-slideshow" aria-label="Bubbles under a wet glass figures">
+  <div class="slide-track">
+    <img class="slide active" src="assets/bubbles-1.png" alt="Complete ring of bubbles under the glass" loading="eager">
+    <img class="slide" src="assets/bubbles-2.png" alt="COMSOL temperature map" loading="lazy">
+    <img class="slide" src="assets/bubbles-3.png" alt="Experimental setup" loading="lazy">
+    <img class="slide" src="assets/bubbles-4.jpg" alt="Bubbles with different tape layers" loading="lazy">
+  </div>
+  <div class="slide-controls" aria-label="Figure navigation">
+    <button type="button" class="slide-dot active" aria-label="Show figure 1"></button>
+    <button type="button" class="slide-dot" aria-label="Show figure 2"></button>
+    <button type="button" class="slide-dot" aria-label="Show figure 3"></button>
+    <button type="button" class="slide-dot" aria-label="Show figure 4"></button>
+  </div>
+</div>
+
+    <div class="project-content">
+      <h3>Bubbles Under a Wet Glass</h3>
+      <p>
+        Why do air bubbles form at the rim of a wet glass turned upside down? 
+        Studied in a team for the International Physicists' Tournament 2024 and 
+        developed into my BSc thesis, the project combines a lumped-parameter thermal 
+        model validated with COMSOL, a custom pressure/temperature setup with Arduino-based PID heater control, 
+        and a stochastic MATLAB simulation of bubble nucleation and bursting.
+      </p>
+      <div class="chips">
+        <span>COMSOL</span>
+        <span>MATLAB</span>
+        <span>Measurements</span>
+      </div>
+      <div class="project-links">
+        <a href="projects/bubbles-under-wet-glass.pdf" target="_blank" rel="noopener">
+  Read PDF
+  <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 6.5c-2.2-1.5-4.7-1.8-8-1.4v12c3.2-.4 5.8-.1 8 1.4m0-12c2.2-1.5 4.7-1.8 8-1.4v12c-3.2-.4-5.8-.1-8 1.4m0-12v12"/>
+  </svg>
+</a>
+<a href="projects/bubbles-under-wet-glass.pdf" download>
+  Download PDF
+  <svg class="link-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3v12m-4-4 4 4 4-4M4 19h16"/>
+  </svg>
+</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="talks" class="work talks">
+  <div class="section-title">
+    <div><h2>Talks</h2></div>
+  </div>
+
+  <article class="project">
+    <div class="project-art project-slideshow" aria-label="Point Interaction figures">
+      <div class="slide-track">
+        <img class="slide active" src="assets/point-interaction-3.png"
+             alt="Bound state wavefunction and bound-state energy as a function of coupling"
+             loading="eager">
+        <img class="slide" src="assets/point-interaction-4.png"
+             alt="Bound state for stronger attractive coupling and energy spectrum"
+             loading="lazy">
+        <img class="slide" src="assets/point-interaction-1.png"
+             alt="Initial localized quantum wave packet" loading="lazy">
+        <img class="slide" src="assets/point-interaction-2.png"
+             alt="Reflected and transmitted wave packets" loading="lazy">
+      </div>
+
+      <div class="slide-controls" aria-label="Figure navigation">
+        <button type="button" class="slide-dot active"
+                aria-label="Show figure 1" aria-current="true"></button>
+        <button type="button" class="slide-dot" aria-label="Show figure 2"></button>
+        <button type="button" class="slide-dot" aria-label="Show figure 3"></button>
+        <button type="button" class="slide-dot" aria-label="Show figure 4"></button>
+      </div>
+    </div>
+
+    <div class="project-content">
+      <h3>The Dirac Delta Potential: a rigorous treatment</h3>
+      <p>
+        How to make sense of the Dirac delta potential as a proper quantum Hamiltonian. 
+        Using self-adjoint extensions and resolvent methods, the report derives the bound 
+        state and continuous spectrum, builds the generalized eigenfunctions, 
+        and uses them to follow the scattering of a Gaussian wave packet.
+      </p>
+      <div class="chips">
+        <span>Quantum mechanics</span>
+        <span>Spectral theory</span>
+        <span>Scattering</span>
+      </div>
+      <div class="project-links">
+        <a href="talks/point-interaction.pdf" target="_blank" rel="noopener">
+          Read PDF
+          <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6.5c-2.2-1.5-4.7-1.8-8-1.4v12c3.2-.4 5.8-.1 8 1.4m0-12c2.2-1.5 4.7-1.8 8-1.4v12c-3.2-.4-5.8-.1-8 1.4m0-12v12"/>
+          </svg>
+        </a>
+        <a href="talks/point-interaction.pdf" download>
+          Download PDF
+          <svg class="link-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-4-4 4 4 4-4M4 19h16"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="project-art project-slideshow graphene-gallery"
+         aria-label="Graphene talk slides">
+      <div class="slide-track">
+        <img class="slide active" src="assets/graphene-slide-3.png"
+             alt="Graphene presentation — slide 3" loading="eager">
+        <img class="slide" src="assets/graphene-slide-9.png"
+             alt="Graphene presentation — slide 9" loading="lazy">
+        <img class="slide" src="assets/graphene-slide-18.png"
+             alt="Graphene presentation — slide 18" loading="lazy">
+        <img class="slide" src="assets/graphene-slide-24.png"
+             alt="Graphene presentation — slide 24" loading="lazy">
+        <img class="slide graphene-device"
+             src="assets/graphene-device-original.png"
+             alt="Graphene device illustration" loading="lazy">
+      </div>
+
+      <div class="slide-controls" aria-label="Graphene slide navigation">
+        <button type="button" class="slide-dot active" aria-label="Show image 1"></button>
+        <button type="button" class="slide-dot" aria-label="Show image 2"></button>
+        <button type="button" class="slide-dot" aria-label="Show image 3"></button>
+        <button type="button" class="slide-dot" aria-label="Show image 4"></button>
+        <button type="button" class="slide-dot" aria-label="Show image 5"></button>
+      </div>
+    </div>
+
+    <div class="project-content">
+      <h3> Light induced anomalous Hall effect in Graphene</h3>
+      <p>
+        How circularly polarized light breaks time-reversal symmetry in graphene, 
+        opening a topological gap and producing an anomalous Hall effect without any magnetic field. 
+        The talk builds up from Dirac physics and Berry curvature to the Haldane model, 
+        showing how light-driven graphene realizes it, and reviews its experimental observation.
+      </p>
+      <div class="chips">
+        <span>Graphene</span>
+        <span>Haldane model</span>
+        <span>Optical driving</span>
+      </div>
+      <div class="project-links">
+        <a href="talks/graphene-anomalous-hall-effect.pdf"
+           target="_blank" rel="noopener">
+          Read PDF
+          <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6.5c-2.2-1.5-4.7-1.8-8-1.4v12c3.2-.4 5.8-.1 8 1.4m0-12c2.2-1.5 4.7-1.8 8-1.4v12c-3.2-.4-5.8-.1-8 1.4m0-12v12"/>
+          </svg>
+        </a>
+        <a href="talks/graphene-anomalous-hall-effect.pptx" download>
+          Download PPTX
+          <svg class="link-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-4-4 4 4 4-4M4 19h16"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="about" class="about">
+  <div><h2>About</h2></div>
+
+  <div class="about-copy">
+    <p>
+      I'm an MSc student in Engineering Physics at Politecnico di Milano, 
+      within the Mathematics and Physics for Quantum Engineering track. 
+      I mostly enjoy experimental work: building setups, designing experiments 
+      and analysing the resulting data. 
+      On the modelling side, I like developing simple 
+      models that capture the main effects of a system and testing them against measurements.
+
+      Let's get in touch: I'm always open to new ideas and collaborations.
+    </p>
+    <p>
+     Beyond physics, I'm interested in literature, photography and drama. 
+     Acting has made me confident in front of an audience, something 
+     I now bring to scientific presentations. 
+     I love travelling whenever I can, and in my free time I play tennis.
+    </p>
+
+    <div class="about-links">
+      <a class="email" href="Marco_Ciaglia_CV.pdf"
+         target="_blank" rel="noopener">
+        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 3v5h5M9 13h6M9 17h6"/>
+        </svg>
+        View CV
+      </a>
+      <a class="email" href="mailto:marco1.ciaglia@mail.polimi.it">
+        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>
+        </svg>
+        marco1.ciaglia@mail.polimi.it
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Marco Ciaglia · <span id="year"></span></span>
+  <a href="#top" style="display:inline-flex;align-items:center;gap:7px">
+    Back to top
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M12 19V5m-6 6 6-6 6 6"/>
+    </svg>
+  </a>
+</footer>
+
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+(function() {
+  const gallery = document.querySelector('.mzi-video-gallery');
+  if (!gallery) return;
+
+  const videos = [...gallery.querySelectorAll('.mzi-video')];
+  const dots = [...gallery.querySelectorAll('.mzi-video-dot')];
+  const toggle = gallery.querySelector('.mzi-play-toggle');
+
+  let index = 0, pausedByUser = false, inView = false;
+
+  function sync() {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+      if (i === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+
+    gallery.classList.toggle('is-paused', pausedByUser);
+    toggle.setAttribute('aria-label',
+      pausedByUser ? 'Play videos' : 'Pause videos');
+  }
+
+  function playCurrent() {
+    if (pausedByUser || !inView || document.hidden) return;
+    const promise = videos[index].play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(() => {
+        pausedByUser = true;
+        sync();
+      });
+    }
+  }
+
+  function show(n) {
+    videos[index].pause();
+    videos[index].currentTime = 0;
+    index = (n + videos.length) % videos.length;
+
+    videos.forEach((v, i) => {
+      v.classList.toggle('active', i === index);
+      v.setAttribute('aria-hidden', String(i !== index));
+    });
+
+    sync();
+    playCurrent();
+  }
+
+  videos.forEach((v, i) => v.addEventListener('ended', () => {
+    if (i === index) show(index + 1);
+  }));
+
+  dots.forEach((dot, i) => dot.addEventListener('click', () => {
+    pausedByUser = false;
+    show(i);
+  }));
+
+  toggle.addEventListener('click', () => {
+    pausedByUser = !pausedByUser;
+    if (pausedByUser) videos[index].pause();
+    else playCurrent();
+    sync();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) videos[index].pause();
+    else playCurrent();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      if (inView) playCurrent();
+      else videos[index].pause();
+    }, { threshold: .2 });
+
+    observer.observe(gallery);
+  } else {
+    inView = true;
+  }
+
+  sync();
+})();
+
+(function() {
+  document.querySelectorAll('.project-slideshow').forEach(gallery => {
+    const slides = Array.from(gallery.querySelectorAll('.slide'));
+    const dots = Array.from(gallery.querySelectorAll('.slide-dot'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0, timer = null;
+
+    function show(n) {
+      index = (n + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+        slide.setAttribute('aria-hidden', String(i !== index));
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      if (!reduced && !timer && !document.hidden) {
+        timer = setInterval(() => show(index + 1), 3800);
+      }
+    }
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => {
+      show(i);
+      stop();
+      start();
+    }));
+
+    gallery.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        show(index + (e.key === 'ArrowRight' ? 1 : -1));
+        stop();
+        start();
+        dots[index].focus();
+      }
+    });
+
+    gallery.addEventListener('mouseenter', stop);
+    gallery.addEventListener('mouseleave', start);
+    gallery.addEventListener('focusin', stop);
+    gallery.addEventListener('focusout', e => {
+      if (!gallery.contains(e.relatedTarget)) start();
+    });
+
+    document.addEventListener('visibilitychange', () =>
+      document.hidden ? stop() : start());
+
+    show(0);
+    start();
+  });
+})();
+
+(function() {
+  const element = document.getElementById('typewriter-word');
+  if (!element) return;
+
+  const line = element.closest('.typewriter-line');
+  const words = ['curious', 'creative', 'collaborative'];
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    element.textContent = words[0];
+    return;
+  }
+
+  let wordIndex = 0;
+  let count = words[0].length;
+  let phase = 'hold';
+  let timer;
+
+  const pause = ms => {
+    line.classList.add('is-paused');
+    timer = setTimeout(tick, ms);
+  };
+
+  const moving = ms => {
+    line.classList.remove('is-paused');
+    timer = setTimeout(tick, ms);
+  };
+
+  function tick() {
+    const word = words[wordIndex];
+
+    if (phase === 'hold') {
+      phase = 'erase';
+      moving(80);
+      return;
+    }
+
+    if (phase === 'erase') {
+      count = Math.max(0, count - 1);
+      element.textContent = word.slice(0, count);
+
+      if (count === 0) {
+        wordIndex = (wordIndex + 1) % words.length;
+        phase = 'type';
+        moving(340);
+      } else {
+        moving(60);
+      }
+      return;
+    }
+
+    count = Math.min(words[wordIndex].length, count + 1);
+    element.textContent = words[wordIndex].slice(0, count);
+
+    if (count === words[wordIndex].length) {
+      phase = 'hold';
+      pause(1550);
+    } else {
+      moving(105);
+    }
+  }
+
+  pause(1700);
+})();
+</script>
+
+
+<script>
+/* Applica solo i valori tipografici modificati nel pannello.
+   auto conserva le regole originali di style.css. */
+(function () {
+  const controls = [
+    '.site-header .wordmark',
+    '.site-header nav a:nth-child(1)',
+    '.site-header nav a:nth-child(2)',
+    '.site-header nav a:nth-child(3)',
+    '.site-header nav a:nth-child(4)',
+    '.greeting',
+    '.hero-name',
+    '.typewriter-line',
+    '.intro-text',
+    '.main-link',
+    '#work .section-title h2',
+    '#work article.project:nth-of-type(1) .project-content h3',
+    '#work article.project:nth-of-type(1) .project-content > p',
+    '#work article.project:nth-of-type(2) .project-content h3',
+    '#work article.project:nth-of-type(2) .project-content > p',
+    '#work article.project:nth-of-type(3) .project-content h3',
+    '#work article.project:nth-of-type(3) .project-content > p',
+    '#talks .section-title h2',
+    '#talks article.project:nth-of-type(1) .project-content h3',
+    '#talks article.project:nth-of-type(1) .project-content > p',
+    '#talks article.project:nth-of-type(2) .project-content h3',
+    '#talks article.project:nth-of-type(2) .project-content > p',
+    '#about h2',
+    '#about .about-copy > p:nth-of-type(1)',
+    '#about .about-copy > p:nth-of-type(2)',
+    '#about .about-skills',
+    '#about .about-copy a.email:nth-of-type(1)',
+    '#about .about-copy a.email:nth-of-type(2)',
+    'footer > span',
+    'footer > a',
+    '#work article.project:nth-of-type(1) .chips span:nth-child(1)',
+    '#work article.project:nth-of-type(1) .chips span:nth-child(2)',
+    '#work article.project:nth-of-type(1) .chips span:nth-child(3)',
+    '#work article.project:nth-of-type(1) .project-links > :nth-child(1)',
+    '#work article.project:nth-of-type(2) .chips span:nth-child(1)',
+    '#work article.project:nth-of-type(2) .chips span:nth-child(2)',
+    '#work article.project:nth-of-type(2) .chips span:nth-child(3)',
+    '#work article.project:nth-of-type(2) .project-links > :nth-child(1)',
+    '#work article.project:nth-of-type(2) .project-links > :nth-child(2)',
+    '#work article.project:nth-of-type(3) .chips span:nth-child(1)',
+    '#work article.project:nth-of-type(3) .chips span:nth-child(2)',
+    '#work article.project:nth-of-type(3) .chips span:nth-child(3)',
+    '#work article.project:nth-of-type(3) .project-links > :nth-child(1)',
+    '#work article.project:nth-of-type(3) .project-links > :nth-child(2)',
+    '#talks article.project:nth-of-type(1) .chips span:nth-child(1)',
+    '#talks article.project:nth-of-type(1) .chips span:nth-child(2)',
+    '#talks article.project:nth-of-type(1) .chips span:nth-child(3)',
+    '#talks article.project:nth-of-type(1) .project-links > :nth-child(1)',
+    '#talks article.project:nth-of-type(1) .project-links > :nth-child(2)',
+    '#talks article.project:nth-of-type(2) .chips span:nth-child(1)',
+    '#talks article.project:nth-of-type(2) .chips span:nth-child(2)',
+    '#talks article.project:nth-of-type(2) .chips span:nth-child(3)',
+    '#talks article.project:nth-of-type(2) .chips span:nth-child(4)',
+    '#talks article.project:nth-of-type(2) .project-links > :nth-child(1)',
+    '#talks article.project:nth-of-type(2) .project-links > :nth-child(2)'
+  ];
+  const properties = {
+    '--font': 'fontFamily', '--size': 'fontSize',
+    '--weight': 'fontWeight', '--line': 'lineHeight',
+    '--letters': 'letterSpacing', '--color': 'color',
+    '--align': 'textAlign', '--width': 'maxWidth'
+  };
+  for (const selector of controls) {
+    for (const el of document.querySelectorAll(selector)) {
+      const css = getComputedStyle(el);
+      for (const [variable, property] of Object.entries(properties)) {
+        const value = css.getPropertyValue(variable).trim();
+        if (value && value !== 'auto') el.style[property] = value;
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
